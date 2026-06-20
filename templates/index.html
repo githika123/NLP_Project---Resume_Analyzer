@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+AI Resume Analyzer
+</title>
+
+<link
+rel="stylesheet"
+href="{{url_for(
+'static',
+filename='style.css'
+)}}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+
+AI Resume Analyzer 🚀
+
+</h1>
+
+
+<form
+method="POST"
+enctype="multipart/form-data">
+
+<input
+type="text"
+name="drive_link"
+placeholder="Paste Google Drive Folder Link Here">
+
+<input
+type="number"
+name="shortlist_percent"
+placeholder="Shortlist Percentage (Example: 30)"
+value="30">
+
+<textarea
+name="job_description"
+
+placeholder=
+"Paste Job Description Here...
+
+Example:
+
+Looking for Python Flask SQL AWS Docker developer"
+
+></textarea>
+
+
+<button type="submit">
+
+Analyze Resume
+
+</button>
+
+</form>
+
+
+
+{% if filename %}
+
+<p>
+
+Uploaded:
+
+<b>
+
+{{filename}}
+
+</b>
+
+</p>
+
+{% endif %}
+
+
+
+{% if resume %}
+
+<h2>
+
+Resume Content 📄
+
+</h2>
+
+<div class="box">
+
+{{resume}}
+
+</div>
+
+{% endif %}
+
+
+
+{% if skills %}
+
+<h2>
+
+Detected Skills 🚀
+
+</h2>
+
+<ul>
+
+{% for skill in skills %}
+
+<li>
+
+{{ skill }}
+
+{% if experience[skill] > 0 %}
+
+- {{ experience[skill] }} Years
+
+{% endif %}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+{% if score %}
+
+<h2>
+
+Resume Score 🎯
+
+</h2>
+
+<div class="progress">
+
+<div class="bar" style="width: {{ score }}%;">
+
+{{score}}%
+
+</div>
+
+</div>
+
+{% endif %}
+
+
+
+{% if match_score %}
+
+<h2>
+
+Job Match 🎯
+
+</h2>
+
+<h1>
+
+{{match_score}}%
+
+</h1>
+
+{% endif %}
+
+
+
+{% if missing_skills %}
+
+<h2>
+
+Missing Skills 🚨
+
+</h2>
+
+<ul>
+
+{% for skill in missing_skills %}
+
+<li>
+
+{{skill}}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+
+
+{% if missing_sections %}
+
+<h2>
+
+Resume Structure Check 📋
+
+</h2>
+
+<ul>
+
+{% for item in missing_sections %}
+
+<li>
+
+Missing:
+{{item}}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+
+
+{% if feedback %}
+
+<h2>
+
+AI Suggestions 🤖
+
+</h2>
+
+<ul>
+
+{% for item in feedback %}
+
+<li>
+
+{{item}}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+
+
+<a href="/download">
+
+<button>
+
+Download Report 📄
+
+</button>
+
+</a>
+{% if ranking %}
+
+<h2>
+Top Candidates 🏆
+</h2>
+
+<table border="1">
+
+<tr>
+<th>Rank</th>
+<th>Resume</th>
+<th>ATS Score</th>
+</tr>
+
+{% for candidate in ranking %}
+
+<tr>
+
+<td>
+{{ loop.index }}
+</td>
+
+<td>
+{{ candidate.name }}
+</td>
+
+<td>
+{{ candidate.score }}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+{% if shortlisted %}
+
+<h2>
+Shortlisted Candidates ✅
+</h2>
+
+<table border="1">
+
+<tr>
+<th>Rank</th>
+<th>Resume</th>
+<th>ATS Score</th>
+</tr>
+
+{% for candidate in shortlisted %}
+
+<tr>
+<td>{{ loop.index }}</td>
+<td>{{ candidate.name }}</td>
+<td>{{ candidate.score }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
